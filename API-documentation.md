@@ -4,7 +4,7 @@ pymurtree is implemented as a thin Python wrapper around the main C++ MurTree ap
 
 [OptimalDecisionTreeClassifier.py](https://github.com/MurTree/pymurtree/blob/main/src/pymurtree/OptimalDecisionTreeClassifier.py)
 
-## Methods
+**Methods**
 - `constructor`: initialize the parameters of the model  
 - `fit`: fit a decision tree classifier to the given training dataset
 - `predict`: predict the labels for a set of features
@@ -270,4 +270,11 @@ dot -Tpng tree.dot -o tree.png    (PNG format)
 <summary>Returns</summary>
 
 - None
+</details>
+
+<details>
+<summary>Example</summary>
+
+
+
 </details>
