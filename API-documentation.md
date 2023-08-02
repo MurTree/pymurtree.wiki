@@ -2,6 +2,8 @@ pymurtree is implemented as a thin Python wrapper around the main C++ MurTree ap
 
 # OptimalDecisionTreeClassifier class
 
+[OptimalDecisionTreeClassifier.py](https://github.com/MurTree/pymurtree/blob/main/src/pymurtree/OptimalDecisionTreeClassifier.py)
+
 ## Methods
 - `constructor`: initialize the parameters of the model  
 - `fit`: fit a decision tree classifier to the given training dataset
@@ -9,13 +11,11 @@ pymurtree is implemented as a thin Python wrapper around the main C++ MurTree ap
 - `score`: return the accuracy on the given test data and labels
 - `depth`: return the depth of the tree
 - `num_nodes`: return the number of nodes of the tree
-- `export_text`: export the tree in text format
-- `export_dot`: export the tree in DOT format
+- `export_text`: export decision tree in text format
+- `export_dot`: export decision tree in DOT format
 
-***
-
-## `OptimalDecisionTreeClassifier (constructor)`
-Constructs the object and initialized the model parameters.
+## `constructor`
+Construct the object and initialize the model parameters.
 
 <details>
 <summary>Parameters</summary>
@@ -79,8 +79,8 @@ Constructs the object and initialized the model parameters.
 <summary>Returns</summary>
 
 - None
-
 </details>
+
 
 ## `fit`
 Build a decision tree classifier from the training set (x, y).
@@ -156,7 +156,6 @@ The class labels for the training features.
 <summary>Returns</summary>
 
 - None
-
 </details>
 
 
@@ -180,4 +179,95 @@ Predict the labels for a set of features
 </details>
 
 
+## `score`
+Return the misclassification score of the tree.
 
+<details>
+<summary>Parameters</summary>
+
+- None
+</details>
+
+<details>
+<summary>Returns</summary>
+
+- **int**  
+  Misclassification score of the tree.
+
+</details>
+
+
+## `depth`
+Return the depth of the decision tree.
+
+<details>
+<summary>Parameters</summary>
+
+- None
+</details>
+
+<details>
+<summary>Returns</summary>
+
+- **int**  
+  The maximum depth of the tree.
+
+</details>
+
+
+## `num_nodes`
+Return the number of nodes in the tree.
+
+<details>
+<summary>Parameters</summary>
+
+- None
+</details>
+
+<details>
+<summary>Returns</summary>
+
+- **int**  
+  Number of nodes in the tree.
+
+</details>
+
+
+## `export_text`
+Create a text representation of all the rules in the decision tree. Text is written to a file if a file path is given, otherwise it is displayed on screen (standard ouput).
+
+<details>
+<summary>Parameters</summary>
+
+- **filepath: str, _optional_**  
+  Name of the output file. If None, the result is displayed in the standard output.  
+</details>
+
+<details>
+<summary>Returns</summary>
+
+- None
+</details>
+
+
+## `export_dot`
+Export the decision tree in DOT format.  
+This function generates a [GraphViz](https://graphviz.org/) representation of the decision tree, which is then written to the specified file. Once exported, graphical renderings can be generated using the Graphviz library:
+
+```bash
+dot -Tpdf tree.dot -o tree.pdf    (PDF format)
+dot -Tpng tree.dot -o tree.png    (PNG format)
+```
+
+<details>
+<summary>Parameters</summary>
+
+- **filepath: str, _optional_**  
+  Name of the output file. If None, the result is written to tree.dot
+</details>
+
+<details>
+<summary>Returns</summary>
+
+- None
+</details>
