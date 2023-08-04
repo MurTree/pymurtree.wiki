@@ -179,6 +179,7 @@ Predict the labels for a set of features
 </details>
 
 
+
 ## `score`
 Return the misclassification score of the tree.
 
@@ -195,6 +196,19 @@ Return the misclassification score of the tree.
   Misclassification score of the tree.
 
 </details>
+
+<details>
+<summary>Example</summary>   
+
+```python
+>>> import pymurtree
+>>> clf = pymurtree.OptimalDecisionTreeClassifier()
+...
+>>> clf.score()
+>>> 112
+```
+</details>
+
 
 
 ## `depth`
@@ -214,6 +228,19 @@ Return the depth of the decision tree.
 
 </details>
 
+<details>
+<summary>Example</summary>
+
+```python
+>>> import pymurtree
+>>> clf = pymurtree.OptimalDecisionTreeClassifier()
+...
+>>> clf.depth()
+>>> 4
+```
+</details>
+
+
 
 ## `num_nodes`
 Return the number of nodes in the tree.
@@ -229,8 +256,20 @@ Return the number of nodes in the tree.
 
 - **int**  
   Number of nodes in the tree.
-
 </details>
+
+<details>
+<summary>Example</summary>   
+
+```python
+>>> import pymurtree
+>>> clf = pymurtree.OptimalDecisionTreeClassifier()
+...
+>>> clf.num_nodes()
+>>> 15
+```
+</details>
+
 
 
 ## `export_text`
@@ -248,6 +287,36 @@ Create a text representation of all the rules in the decision tree. Text is writ
 
 - None
 </details>
+
+<details>
+<summary>Example</summary>   
+
+```python
+# On the python interpreter:
+
+import pymurtree
+import numpy
+
+# Create training data
+x = numpy.array([[0, 1, 0, 1], [1, 0, 0, 1], [1, 1, 0, 0]]) # features
+y = numpy.array([5, 5, 4]) # labels
+
+# Build tree classifier
+clf = pymurtree.OptimalDecisionTreeClassifier()
+clf.fit(x, y)
+
+# Export tree in text format
+clf.export_text()
+#|---feature #3 is present
+#|   |---class: 5
+#|---feature #3 is missing
+#|   |---class: 4
+
+# Save tree in tree.txt
+clf.export_text("tree.txt")
+```
+</details>
+
 
 
 ## `export_dot`
@@ -301,6 +370,5 @@ dot -Tpng tree.dot -o tree.png
 open tree.png
 ```
 ![tree](https://github.com/MurTree/pymurtree/assets/126678808/83b51792-636f-4c9d-88ef-90148b30bd9c)
-
 
 </details>
