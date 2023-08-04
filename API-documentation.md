@@ -263,7 +263,7 @@ dot -Tpng tree.dot -o tree.png    (PNG format)
 <summary>Parameters</summary>
 
 - **filepath: str, _optional_**  
-  Name of the output file. If None, the result is written to tree.dot
+  Name of the output file. If None, the result is written to _tree.dot_
 </details>
 
 <details>
@@ -273,8 +273,33 @@ dot -Tpng tree.dot -o tree.png    (PNG format)
 </details>
 
 <details>
-<summary>Example</summary>
+<summary>Example</summary>   
 
+```python
+# On the python interpreter:
+
+import pymurtree
+import numpy
+
+# Create training data
+x = numpy.array([[0, 1, 0, 1], [1, 0, 0, 1], [1, 1, 0, 0]]) # features
+y = numpy.array([5, 5, 4]) # labels
+
+# Build tree classifier
+clf = pymurtree.OptimalDecisionTreeClassifier()
+clf.fit(x, y)
+
+# Export tree in DOT format
+clf.export_dot()
+```
+
+```bash
+# On the command line:
+
+# Render tree in png format using Graphviz
+dot -Tpng tree.dot -o tree.png
+open tree.png
+```
 
 
 </details>
