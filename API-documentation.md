@@ -409,3 +409,17 @@ open tree.png
 ![tree](https://github.com/MurTree/pymurtree/assets/126678808/83b51792-636f-4c9d-88ef-90148b30bd9c)
 
 </details>
+
+
+# Utility functions
+
+[readdata.py](https://github.com/MurTree/pymurtree/blob/main/src/pymurtree/readdata.py)
+
+**Utility functions**
+- `read_from_file`: read features and labels from file into a pandas dataframe
+- `load_data`: read features and labels from file into a numpy array
+
+## `read_from_file`
+
+## `load_data`
+
