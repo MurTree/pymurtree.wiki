@@ -158,6 +158,24 @@ The class labels for the training features.
 - None
 </details>
 
+<details>
+<summary>Example</summary>
+
+```python
+>>> import pymurtree
+>>> import numpy
+
+# Create training data
+>>> x = numpy.array([[0, 1, 0, 1], [1, 0, 0, 1], [1, 1, 0, 0]])
+>>> y = numpy.array([5, 5, 4])
+
+# Build tree classifier
+>>> model = pymurtree.OptimalDecisionTreeClassifier()
+>>> model.fit(x, y)
+```
+</details>
+
+
 
 ## `predict`
 Predict the labels for a set of features
@@ -176,6 +194,29 @@ Predict the labels for a set of features
 - **numpy.ndarray**  
 1D array with the labels of the input features. The i-th element holds the label of the i-th instance in _x_.
 
+</details>
+
+<details>
+<summary>Example</summary>
+
+```python
+>>> import pymurtree
+>>> import numpy
+
+# Create training data
+>>> x = numpy.array([[0, 1, 0, 1], [1, 0, 0, 1], [1, 1, 0, 0]])
+>>> y = numpy.array([5, 5, 4])
+
+# Build tree classifier
+>>> model = pymurtree.OptimalDecisionTreeClassifier()
+>>> model.fit(x, y)
+
+# Predict labels for a new set of features
+>>> ft = numpy.array([[1, 1, 0, 1], [0, 0, 1, 1], [1, 0, 1, 0]])
+>>> labels = model.predict(ft)
+>>> print(labels)
+>>> [5 5 4]
+```
 </details>
 
 
@@ -292,8 +333,6 @@ Create a text representation of all the rules in the decision tree. Text is writ
 <summary>Example</summary>   
 
 ```python
-# On the python interpreter:
-
 import pymurtree
 import numpy
 
@@ -345,8 +384,6 @@ dot -Tpng tree.dot -o tree.png    (PNG format)
 <summary>Example</summary>   
 
 ```python
-# On the python interpreter:
-
 import pymurtree
 import numpy
 
