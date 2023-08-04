@@ -300,6 +300,7 @@ clf.export_dot()
 dot -Tpng tree.dot -o tree.png
 open tree.png
 ```
+![tree](https://github.com/MurTree/pymurtree/assets/126678808/83b51792-636f-4c9d-88ef-90148b30bd9c)
 
 
 </details>
