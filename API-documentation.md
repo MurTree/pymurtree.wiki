@@ -453,10 +453,90 @@ open tree.png
 [readdata.py](https://github.com/MurTree/pymurtree/blob/main/src/pymurtree/readdata.py)
 
 **Utility functions**
-- `read_from_file`: read features and labels from file into a pandas dataframe
-- `load_data`: read features and labels from file into a numpy array
+- `load_murtree_dataset_to_pandas_dataframes`: read features and labels from file into a pandas.DataFrame
+- `load_murtree_dataset_to_numpy_arrays`: read features and labels from file into a Numpy.ndarray
 
-## `read_from_file`
+Both functions read datasets from a plain text file with the following format:
+- The first column contains the target variable (y), and the remaining columns contain the features (x).
+- All values should be space-separated integers.
+- All features must be 0 or 1 and classes should be equal or greater than zero
+- No headers or footers allowed.
 
-## `load_data`
+These utility functions can be used to easily load the datasets in the [murtree-data repository](https://github.com/MurTree/murtree-data).
 
+## `load_murtree_dataset_to_pandas_dataframes`
+Read a dataset of features and labels from a plain text file into a pandas.DataFrame (features) and a pandas.Series (labels)
+
+<details>
+
+<summary>Parameters</summary>
+
+- **path: str**  
+  Path to the dataset.
+</details>
+
+<details>
+<summary>Returns</summary>
+
+- **tuple:**  
+  **x (pandas.DataFrame):** all columns from dataset except the first  
+  **y (pandas.Series):** first column of dataset  
+</details>
+
+<details>
+<summary>Example</summary>   
+```bash
+git clone https://github.com/MurTree/murtree-data.git
+```
+
+```python
+import pymurtree
+from pymurtree.readdata import *
+
+# Load training dataset
+(x, y) = load_murtree_dataset_to_pandas_dataframes("murtree-data/DL/anneal.txt")
+
+# Build classifier
+clf = pymurtree.OptimalDecisionTreeClassifier()
+clf.fit(x.to_numpy(), y.to_numpy())
+```
+</details>
+
+
+## `load_murtree_dataset_to_numpy_arrays`
+Read a dataset of features and labels from a plain text file into a 2D (features) and 1D (labels) numpy.ndarrays
+
+<details>
+
+<summary>Parameters</summary>
+
+- **path: str**  
+  Path to the dataset.
+</details>
+
+<details>
+<summary>Returns</summary>
+
+- **tuple:**  
+  **x (numpy.ndarray):** 2D array with all columns except the first   
+  **y (numpy.ndarray):** 1D array with the first column  
+</details>
+
+<details>
+<summary>Example</summary>   
+```bash
+git clone https://github.com/MurTree/murtree-data.git
+```
+
+```python
+import pymurtree
+from pymurtree.readdata import *
+
+# Load training dataset
+(x, y) = load_murtree_dataset_to_numpy_arrays("murtree-data/DL/anneal.txt")
+
+# Build classifier
+clf = pymurtree.OptimalDecisionTreeClassifier()
+clf.fit(x, y)
+```
+</details>
