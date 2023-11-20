@@ -314,13 +314,17 @@ Return the number of nodes in the tree.
 
 
 ## `export_text`
-Create a text representation of all the rules in the decision tree. Text is written to a file if a file path is given, otherwise it is displayed on screen (standard ouput).
+Create a text representation of all the rules in the decision tree. Text is written to _out_file_ if given, otherwise it is displayed on screen (standard output).
 
 <details>
 <summary>Parameters</summary>
 
-- **filepath: str, _optional_**  
-  Name of the output file. If None, the result is displayed in the standard output.  
+- **out_file: str, _optional_**  
+  Name of the output file. If None, the result is displayed in the standard output.
+- **feature_names: numpy.ndarray, _optional_**
+  1D Numpy array that represents the names of the features.
+- **class_names: Dict[int, str], _optional_**
+  Dictionary with int keys and str values that represent the class names.
 </details>
 
 <details>
@@ -337,7 +341,7 @@ import pymurtree
 import numpy
 
 # Create training data
-x = numpy.array([[0, 1, 0, 1], [1, 0, 0, 1], [1, 1, 0, 0]]) # features
+x = numpy.array([[1, 0, 0, 1], [1, 0, 1, 1], [0, 0, 1, 0]]) # features
 y = numpy.array([5, 5, 4]) # labels
 
 # Build tree classifier
@@ -345,22 +349,31 @@ clf = pymurtree.OptimalDecisionTreeClassifier()
 clf.fit(x, y)
 
 # Export tree in text format
-clf.export_text()
-#|---feature #3 is present
-#|   |---class: 5
-#|---feature #3 is missing
-#|   |---class: 4
+ftnames = numpy.array(['has legs', 'has hair', 'can swim', 'can fly']) # feature names
+clnames = {
+    0 : 'snake',
+    1 : 'cat',
+    2 : 'crocodile',
+    3 : 'horse',
+    4 : 'fish',
+    5 : 'bird'
+} # class names
+clf.export_text(feature_names=ftnames, class_names=clnames)
+#|---has legs is true
+#|   |---bird
+#|---has legs is false
+#|   |---fish
 
 # Save tree in tree.txt
-clf.export_text("tree.txt")
+clf.export_text("tree.txt", ftnames, clnames)
 ```
 </details>
 
 
 
 ## `export_dot`
-Export the decision tree in DOT format.  
-This function generates a [GraphViz](https://graphviz.org/) representation of the decision tree, which is then written to the specified file. Once exported, graphical renderings can be generated using the Graphviz library:
+Export the decision tree in DOT format. Tree is written to _out_file_ if given, otherwise it is displayed on screen (standard output).
+This function generates a [GraphViz](https://graphviz.org/) representation of the decision tree. Graphical renderings can be generated using the [Graphviz library](https://graphviz.org/):
 
 ```bash
 dot -Tpdf tree.dot -o tree.pdf    (PDF format)
@@ -370,8 +383,12 @@ dot -Tpng tree.dot -o tree.png    (PNG format)
 <details>
 <summary>Parameters</summary>
 
-- **filepath: str, _optional_**  
-  Name of the output file. If None, the result is written to _tree.dot_
+- **out_file: str, _optional_**  
+  Name of the output file. If None, the result is displayed in the standard output.
+- **feature_names: numpy.ndarray, _optional_**
+  1D Numpy array that represents the names of the features.
+- **class_names: Dict[int, str], _optional_**
+  Dictionary with int keys and str values that represent the class names.
 </details>
 
 <details>
@@ -387,8 +404,7 @@ dot -Tpng tree.dot -o tree.png    (PNG format)
 import pymurtree
 import numpy
 
-# Create training data
-x = numpy.array([[0, 1, 0, 1], [1, 0, 0, 1], [1, 1, 0, 0]]) # features
+x = numpy.array([[1, 0, 0, 1], [1, 0, 1, 1], [0, 0, 1, 0]]) # features
 y = numpy.array([5, 5, 4]) # labels
 
 # Build tree classifier
@@ -396,7 +412,28 @@ clf = pymurtree.OptimalDecisionTreeClassifier()
 clf.fit(x, y)
 
 # Export tree in DOT format
-clf.export_dot()
+ftnames = numpy.array(['has legs', 'has hair', 'can swim', 'can fly']) # feature names
+clnames = {
+    0 : 'snake',
+    1 : 'cat',
+    2 : 'crocodile',
+    3 : 'horse',
+    4 : 'fish',
+    5 : 'bird'
+} # class names
+clf.export_dot(feature_names=ftnames, class_names=clnames)
+# digraph Tree {
+# node [shape=box, style="filled, rounded", fontname="helvetica", fontsize="8"] ;
+# edge [fontname="helvetica", fontsize="6"] ;
+# 0 [label=<has legs>, color="#8CB77F", fillcolor="#8CB77F"] ;
+# 1 [label=<fish>, color="#B77F8C" fillcolor="#B77F8C"] ;
+# 0 -> 1 [label=" 0 "] ;
+# 2 [label=<bird>, color="#B77F8C" fillcolor="#B77F8C"] ;
+# 0 -> 2 [label=" 1 "] ;
+# }
+
+# Save tree in tree.dot
+clf.export_dot("tree.dot", ftnames, clnames)
 ```
 
 ```bash
@@ -406,7 +443,7 @@ clf.export_dot()
 dot -Tpng tree.dot -o tree.png
 open tree.png
 ```
-![tree](https://github.com/MurTree/pymurtree/assets/126678808/83b51792-636f-4c9d-88ef-90148b30bd9c)
+![tree](https://github.com/MurTree/pymurtree/assets/126678808/afc9c289-a8bd-4900-b881-295a7b53677e)
 
 </details>
 
